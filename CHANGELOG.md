@@ -1,5 +1,12 @@
 # Changelog
 
+## [v4.4.3](https://github.com/masutaka/github-nippou/compare/v4.4.2...v4.4.3) - 2026-12-04
+
+### Maintenance :technologist:
+- chore(deps): update actions/create-github-app-token action to v3.4.0 by @renovate[bot] in https://github.com/masutaka/github-nippou/pull/405
+- chore(deps): update go toolchain directive to v1.27.4 by @renovate[bot] in https://github.com/masutaka/github-nippou/pull/404
+- chore(deps): update actions/setup-go action to v7.1.0 by @renovate[bot] in https://github.com/masutaka/github-nippou/pull/406
+
 ## [v4.4.2](https://github.com/masutaka/github-nippou/compare/v4.4.1...v4.4.2) - 2026-11-17
 
 ### Maintenance :technologist:
