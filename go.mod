@@ -2,7 +2,7 @@ module github.com/masutaka/github-nippou/v4
 
 go 1.26.0
 
-toolchain go1.27.3
+toolchain go1.27.4
 
 require (
 	github.com/google/go-github/v93 v93.0.0
