@@ -52,20 +52,21 @@ jobs:
       attestations: write
       contents: write
       id-token: write
+    env:
+      # Otherwise Go downloads the go.mod toolchain, bypassing mise.lock, when it is newer.
+      GOTOOLCHAIN: local
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-tags: true
-      - name: Setup Go environment
-        uses: actions/setup-go@v7.1.0
+      - name: Setup Go and GoReleaser
+        uses: jdx/mise-action@v5.3.0
         with:
-          go-version-file: "go.mod"
+          version: v2026.12.3
+          sha256: 81d651c94870c76e34958b41ddf9b8ff5fa7aec0bd0a496b2c141c1d1cb75640
+          install_args: go goreleaser
           cache: false
-      - name: Setup GoReleaser
-        uses: goreleaser/goreleaser-action@v7.3.0
-        with:
-          install-only: true
       - uses: actions/create-github-app-token@v3.4.0
         id: app-token
         with:

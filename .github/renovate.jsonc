@@ -17,6 +17,15 @@
     {
       "matchManagers": ["github-actions"],
       "addLabels": ["github_actions"]
+    },
+    {
+      "matchManagers": ["mise"],
+      "addLabels": ["mise"]
+    },
+    {
+      "groupName": "go",
+      "description": "Update the toolchain in go.mod and Go in mise.toml in a single PR",
+      "matchDepNames": ["go"]
     }
   ]
 }
