@@ -31,15 +31,41 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    env:
+      # Otherwise Go downloads the go.mod toolchain, bypassing mise.lock, when it is newer.
+      GOTOOLCHAIN: local
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: Setup Go environment
-        uses: actions/setup-go@v7.1.0
+      # One step per OS because Renovate can update sha256 only when it is a literal, not a matrix value.
+      - name: Setup Go and GoReleaser (Linux)
+        if: runner.os == 'Linux'
+        uses: jdx/mise-action@v5.3.0
         with:
-          go-version-file: "go.mod"
+          version: v2026.12.3
+          sha256: 81d651c94870c76e34958b41ddf9b8ff5fa7aec0bd0a496b2c141c1d1cb75640
+          install_args: go goreleaser
+          cache: false
+      - name: Setup Go (macOS)
+        if: runner.os == 'macOS'
+        uses: jdx/mise-action@v5.3.0
+        with:
+          version: v2026.12.3
+          sha256: ab31c418030fe7d384d7bdf78917e6acd63f130eb9129879dea2cbb394481dc2
+          install_args: go
+          cache: false
+      - name: Setup Go (Windows)
+        if: runner.os == 'Windows'
+        uses: jdx/mise-action@v5.3.0
+        with:
+          version: v2026.12.3
+          sha256: ef6b731c8be3fc8893b3af4ec8c1e8d0f9be6dbc93293b40fe5afdb917d25857
+          install_args: go
+          cache: false
       - run: make test-all
+      - run: make release-check
+        if: runner.os == 'Linux'
   pushover:
     name: pushover if failure
     if: github.ref_name == github.event.repository.default_branch && failure()

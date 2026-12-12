@@ -9,14 +9,13 @@ workflows:
         - 'actions/attest@v4.2.2'
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'actions/setup-go@v7.1.0'
-        - 'goreleaser/goreleaser-action@v7.3.0'
+        - 'jdx/mise-action@v5.3.0'
         - 'songmu/tagpr@v1.22.0'
     '.github/workflows/review_deps_pr.yml': []
     '.github/workflows/schedule.yml': []
     '.github/workflows/test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-go@v7.1.0'
+        - 'jdx/mise-action@v5.3.0'
 dependencies:
     'actions/attest@v4.2.2':
         ref: 'v4.2.2'
@@ -33,16 +32,11 @@ dependencies:
         commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         owner_id: 44036562
         repo_id: 642580244
-    'actions/setup-go@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
-        owner_id: 44036562
-        repo_id: 192624594
-    'goreleaser/goreleaser-action@v7.3.0':
-        ref: 'v7.3.0'
-        commit: 'sha1-a4f02ab5355a589de60d917a659ce617ed19b3de'
-        owner_id: 24697112
-        repo_id: 209873006
+    'jdx/mise-action@v5.3.0':
+        ref: 'v5.3.0'
+        commit: 'sha1-924e7c586e33d7d4bae9c14e26c5d22e2beb6e78'
+        owner_id: 216188
+        repo_id: 738284564
     'songmu/tagpr@v1.22.0':
         ref: 'v1.22.0'
         commit: 'sha1-047aec4b6c0ce166f52958b5a97f5a3d927fd65b'
