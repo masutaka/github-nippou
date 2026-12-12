@@ -12,14 +12,8 @@ all: $(NAME)
 
 # Install dependencies for development
 .PHONY: deps
-deps: statik
+deps:
 	go mod download
-
-.PHONY: statik
-statik:
-ifeq ($(shell command -v statik 2> /dev/null),)
-	go install github.com/rakyll/statik@latest
-endif
 
 # Build binary
 $(NAME): statik/statik.go $(SRCS)
@@ -48,14 +42,8 @@ test: statik/statik.go
 test-all: deps-test-all vet lint test
 
 .PHONY: deps-test-all
-deps-test-all: statik golint statik/statik.go
+deps-test-all: statik/statik.go
 	go mod download
-
-.PHONY: golint
-golint:
-ifeq ($(shell command -v golint 2> /dev/null),)
-	go install golang.org/x/lint/golint@latest
-endif
 
 .PHONY: vet
 vet:
@@ -63,7 +51,7 @@ vet:
 
 .PHONY: lint
 lint:
-	echo $(PACKAGES) | xargs -n1 golint -set_exit_status
+	echo $(PACKAGES) | xargs -n1 go tool golint -set_exit_status
 
 # Generate binary archives for release check on local machine
 .PHONY: dist

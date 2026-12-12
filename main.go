@@ -1,6 +1,6 @@
 package main
 
-//go:generate statik -src=./config -m
+//go:generate go tool statik -src=./config -m
 
 import (
 	"fmt"
