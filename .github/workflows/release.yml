@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
           fetch-tags: true
       - name: Setup Go and GoReleaser
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.6.0
         with:
           version: v2026.12.3
           sha256: 81d651c94870c76e34958b41ddf9b8ff5fa7aec0bd0a496b2c141c1d1cb75640
