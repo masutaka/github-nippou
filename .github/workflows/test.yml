@@ -43,24 +43,24 @@ jobs:
         if: runner.os == 'Linux'
         uses: jdx/mise-action@v5.3.0
         with:
-          version: v2026.12.3
-          sha256: 81d651c94870c76e34958b41ddf9b8ff5fa7aec0bd0a496b2c141c1d1cb75640
+          version: v2026.12.7
+          sha256: 76af7c63ab8c198f9a3e071839b6b3d1b68697d39e99b9af7d3b3c103abefc1d
           install_args: go goreleaser
           cache: false
       - name: Setup Go (macOS)
         if: runner.os == 'macOS'
         uses: jdx/mise-action@v5.3.0
         with:
-          version: v2026.12.3
-          sha256: ab31c418030fe7d384d7bdf78917e6acd63f130eb9129879dea2cbb394481dc2
+          version: v2026.12.7
+          sha256: 4f0b25ff8d1278f3e4eeef6f92cc56ca350d33920378086ecfad63f1381168f7
           install_args: go
           cache: false
       - name: Setup Go (Windows)
         if: runner.os == 'Windows'
         uses: jdx/mise-action@v5.3.0
         with:
-          version: v2026.12.3
-          sha256: ef6b731c8be3fc8893b3af4ec8c1e8d0f9be6dbc93293b40fe5afdb917d25857
+          version: v2026.12.7
+          sha256: eecd59f53cb080b368ef9e06c55b26f606a88f0f7a6494576d059204cd632c83
           install_args: go
           cache: false
       - run: make test-all
