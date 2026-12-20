@@ -41,7 +41,7 @@ jobs:
       # One step per OS because Renovate can update sha256 only when it is a literal, not a matrix value.
       - name: Setup Go and GoReleaser (Linux)
         if: runner.os == 'Linux'
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.6.0
         with:
           version: v2026.12.7
           sha256: 76af7c63ab8c198f9a3e071839b6b3d1b68697d39e99b9af7d3b3c103abefc1d
@@ -49,7 +49,7 @@ jobs:
           cache: false
       - name: Setup Go (macOS)
         if: runner.os == 'macOS'
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.6.0
         with:
           version: v2026.12.7
           sha256: 4f0b25ff8d1278f3e4eeef6f92cc56ca350d33920378086ecfad63f1381168f7
@@ -57,7 +57,7 @@ jobs:
           cache: false
       - name: Setup Go (Windows)
         if: runner.os == 'Windows'
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.6.0
         with:
           version: v2026.12.7
           sha256: eecd59f53cb080b368ef9e06c55b26f606a88f0f7a6494576d059204cd632c83
