@@ -1,5 +1,18 @@
 # Changelog
 
+## [v4.4.4](https://github.com/masutaka/github-nippou/compare/v4.4.3...v4.4.4) - 2026-12-20
+
+### Maintenance :technologist:
+- chore: Run dependency updates only on the 16th to reduce PR handling and review costs by @masutaka in https://github.com/masutaka/github-nippou/pull/408
+- chore: Verify Go and GoReleaser by hash to avoid running tampered binaries by @masutaka in https://github.com/masutaka/github-nippou/pull/412
+- chore: Pin statik and golint in go.mod to avoid running unverified versions by @masutaka in https://github.com/masutaka/github-nippou/pull/413
+- chore: Re-review dependency PRs automatically when their version changes by @masutaka in https://github.com/masutaka/github-nippou/pull/417
+- chore(deps): update dependency go to v1.27.5 by @renovate[bot] in https://github.com/masutaka/github-nippou/pull/414
+- chore(deps): update dependency jdx/mise to v2026.12.7 by @renovate[bot] in https://github.com/masutaka/github-nippou/pull/415
+- chore(deps): update jdx/mise-action action to v5.6.0 by @renovate[bot] in https://github.com/masutaka/github-nippou/pull/416
+### Documentation :memo:
+- docs: Remove DeepWiki badge that neither renders nor auto-refreshes the wiki by @masutaka in https://github.com/masutaka/github-nippou/pull/411
+
 ## [v4.4.3](https://github.com/masutaka/github-nippou/compare/v4.4.2...v4.4.3) - 2026-12-04
 
 ### Maintenance :technologist:
