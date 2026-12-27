@@ -61,10 +61,7 @@ the following command.
     $ gh auth refresh -s repo,gist
 
 If you use personal access token (deprecated), add these scopes
-to it, visit https://github.com/settings/tokens
-
-`)
-
+to it, visit https://github.com/settings/tokens`)
 	}
 
 	return client, nil
