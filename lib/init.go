@@ -61,10 +61,7 @@ the following command.
     $ gh auth refresh -s repo,gist
 
 If you use personal access token (deprecated), add these scopes
-to it, visit https://github.com/settings/tokens
-
-`)
-
+to it, visit https://github.com/settings/tokens`)
 	}
 
 	return client, nil
@@ -97,7 +94,7 @@ func createAndSetGist(ctx context.Context, client *github.Client) error {
 	if len(getGistID()) >= 1 {
 		msg = "Already initialized."
 	} else {
-		var answer string = "N"
+		answer := "N"
 
 		fmt.Printf(`1. Create a gist with the content of %s
 2. The following command will be executed
@@ -107,7 +104,8 @@ func createAndSetGist(ctx context.Context, client *github.Client) error {
 `, getDefaultSettingsURL())
 
 		fmt.Print("Are you sure? [y/N] ")
-		fmt.Scanln(&answer)
+		// An empty input is also an error, which should fall back to the default answer.
+		_, _ = fmt.Scanln(&answer)
 
 		if strings.ToUpper(answer[0:1]) == "N" {
 			return nil
