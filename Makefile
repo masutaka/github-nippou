@@ -51,7 +51,7 @@ vet:
 
 .PHONY: lint
 lint:
-	echo $(PACKAGES) | xargs -n1 go tool golint -set_exit_status
+	golangci-lint run
 
 # Generate binary archives for release check on local machine
 .PHONY: dist
