@@ -94,7 +94,7 @@ func createAndSetGist(ctx context.Context, client *github.Client) error {
 	if len(getGistID()) >= 1 {
 		msg = "Already initialized."
 	} else {
-		var answer string = "N"
+		answer := "N"
 
 		fmt.Printf(`1. Create a gist with the content of %s
 2. The following command will be executed
