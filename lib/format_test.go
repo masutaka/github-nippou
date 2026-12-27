@@ -34,7 +34,9 @@ func TestFormatAll(t *testing.T) {
 		lib.NewLineByDiscussion("masutaka/github-nippou", discussion),
 	}
 	settings := lib.Settings{}
-	settings.Init("", "")
+	if err := settings.Init("", ""); err != nil {
+		t.Fatal(err)
+	}
 
 	ctx := context.Background()
 	f := lib.NewFormat(ctx, nil, settings, false)
