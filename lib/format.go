@@ -218,10 +218,18 @@ func (f *Format) All(lines Lines) (string, error) {
 
 		if currentRepoName != prevRepoName {
 			prevRepoName = currentRepoName
-			result += fmt.Sprintf("\n%s\n\n", formatSubject(f.settings, currentRepoName))
+			subject, err := formatSubject(f.settings, currentRepoName)
+			if err != nil {
+				return "", err
+			}
+			result += fmt.Sprintf("\n%s\n\n", subject)
 		}
 
-		result += fmt.Sprintf("%s\n", formatLine(f.settings, line))
+		formattedLine, err := formatLine(f.settings, line)
+		if err != nil {
+			return "", err
+		}
+		result += fmt.Sprintf("%s\n", formattedLine)
 	}
 
 	return result, nil
@@ -242,19 +250,21 @@ func (l Lines) Less(i, j int) bool {
 	return l[i].url < l[j].url
 }
 
-func formatSubject(settings Settings, repoName string) string {
+func formatSubject(settings Settings, repoName string) (string, error) {
 	formatSubject := convertNamedParameters(settings.Format.Subject)
 
 	m := map[string]any{"subject": repoName}
 	t := template.Must(template.New("").Parse(formatSubject))
 
 	var rendered bytes.Buffer
-	t.Execute(&rendered, m)
+	if err := t.Execute(&rendered, m); err != nil {
+		return "", err
+	}
 
-	return rendered.String()
+	return rendered.String(), nil
 }
 
-func formatLine(settings Settings, line Line) string {
+func formatLine(settings Settings, line Line) (string, error) {
 	formatLine := convertNamedParameters(settings.Format.Line)
 
 	m := map[string]any{
@@ -266,9 +276,11 @@ func formatLine(settings Settings, line Line) string {
 	t := template.Must(template.New("").Parse(formatLine))
 
 	var rendered bytes.Buffer
-	t.Execute(&rendered, m)
+	if err := t.Execute(&rendered, m); err != nil {
+		return "", err
+	}
 
-	return strings.TrimSpace(rendered.String())
+	return strings.TrimSpace(rendered.String()), nil
 }
 
 func formatStatus(settings Settings, status string) string {

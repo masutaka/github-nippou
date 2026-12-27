@@ -56,3 +56,37 @@ func TestFormatAll(t *testing.T) {
 		t.Errorf("unexpected result: got %q, want %q", result, expected)
 	}
 }
+
+func TestAllWithInvalidTemplate(t *testing.T) {
+	lines := lib.Lines{
+		lib.NewLineByIssue("masutaka/github-nippou", github.Issue{
+			State:   new("closed"),
+			Title:   new("title"),
+			User:    &github.User{Login: new("masutaka")},
+			HTMLURL: new("https://github.com/masutaka/github-nippou/issues/1"),
+		}),
+	}
+
+	tests := []struct {
+		name    string
+		subject string
+		line    string
+	}{
+		{name: "subject", subject: "{{.subject.foo}}", line: "* %{title}"},
+		{name: "line", subject: "### %{subject}", line: "* {{.title.foo}}"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			settings := lib.Settings{}
+			settings.Format.Subject = tt.subject
+			settings.Format.Line = tt.line
+
+			f := lib.NewFormat(context.Background(), nil, settings, false)
+
+			if result, err := f.All(lines); err == nil {
+				t.Errorf("expected an error but got result %q", result)
+			}
+		})
+	}
+}
