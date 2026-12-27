@@ -107,7 +107,8 @@ func createAndSetGist(ctx context.Context, client *github.Client) error {
 `, getDefaultSettingsURL())
 
 		fmt.Print("Are you sure? [y/N] ")
-		fmt.Scanln(&answer)
+		// An empty input is also an error, which should fall back to the default answer.
+		_, _ = fmt.Scanln(&answer)
 
 		if strings.ToUpper(answer[0:1]) == "N" {
 			return nil

@@ -92,7 +92,7 @@ func newEventsClient(t *testing.T, pages []string) *github.Client {
 		if page < len(pages) {
 			w.Header().Set("Link", fmt.Sprintf(`<http://%s%s?page=%d>; rel="next"`, r.Host, r.URL.Path, page+1))
 		}
-		fmt.Fprint(w, pages[page-1])
+		_, _ = fmt.Fprint(w, pages[page-1])
 	})
 	server := httptest.NewServer(mux)
 	t.Cleanup(server.Close)

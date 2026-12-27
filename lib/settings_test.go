@@ -235,7 +235,7 @@ func stubAPI(t *testing.T, status int, body string) *github.Client {
 			return
 		}
 		w.WriteHeader(status)
-		io.WriteString(w, body)
+		_, _ = io.WriteString(w, body)
 	}))
 	t.Cleanup(server.Close)
 
@@ -273,13 +273,13 @@ func TestIsColorTerminal(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { device.Close() })
+	t.Cleanup(func() { _ = device.Close() })
 
 	file, err := os.Create(filepath.Join(t.TempDir(), "file"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { file.Close() })
+	t.Cleanup(func() { _ = file.Close() })
 
 	tests := []struct {
 		name     string

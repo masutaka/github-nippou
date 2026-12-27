@@ -129,7 +129,7 @@ func warnDeprecation(name, migration string) {
 		// Yellow
 		prefix = "\x1b[33m" + prefix + "\x1b[0m"
 	}
-	fmt.Fprintf(warningWriter, "%s %s is deprecated and will be removed in v5.0.0\n  %s See https://github.com/masutaka/github-nippou/issues/379\n", prefix, name, migration)
+	_, _ = fmt.Fprintf(warningWriter, "%s %s is deprecated and will be removed in v5.0.0\n  %s See https://github.com/masutaka/github-nippou/issues/379\n", prefix, name, migration)
 }
 
 // isColorTerminal reports whether w is a terminal that can show colors.
@@ -224,7 +224,7 @@ func getDefaultSettingsYml() (string, error) {
 		return "", err
 	}
 
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	yml, err := io.ReadAll(file)
 	if err != nil {
