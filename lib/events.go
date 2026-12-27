@@ -42,7 +42,9 @@ func (e *Events) retrieve() []*github.Event {
 
 		allEvents = append(allEvents, events...)
 
-		if !continueToRetrieve(response, events, e.sinceTime) {
+		// Do not stop early based on CreatedAt, because the API does not
+		// guarantee that events are sorted by it.
+		if response.NextPage == 0 {
 			break
 		}
 
@@ -50,16 +52,6 @@ func (e *Events) retrieve() []*github.Event {
 	}
 
 	return selectEventsInRange(allEvents, e.sinceTime, e.untilTime)
-}
-
-func continueToRetrieve(response *github.Response, events []*github.Event, sinceTime time.Time) bool {
-	if response.NextPage == 0 {
-		return false
-	}
-
-	lastEvent := *events[len(events)-1]
-
-	return !lastEvent.CreatedAt.Before(sinceTime.Add(-time.Nanosecond))
 }
 
 func selectEventsInRange(events []*github.Event, sinceTime, untilTime time.Time) []*github.Event {
