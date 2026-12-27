@@ -201,8 +201,8 @@ func createGist(ctx context.Context, client *github.Client) (*github.Gist, *gith
 	}
 
 	gist := github.CreateGistRequest{
-		Description: github.Ptr("github-nippou settings"),
-		Public:      github.Ptr(true),
+		Description: new("github-nippou settings"),
+		Public:      new(true),
 		Files:       gistFiles,
 	}
 
