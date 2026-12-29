@@ -1,26 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "PRs are created at any time on the 16th of each month",
-  "extends": ["config:recommended"],
-  "labels": ["dependencies"],
-  "timezone": "Asia/Tokyo",
-  "schedule": ["* * 16 * *"],
-  "minimumReleaseAge": "7 days",
-  "prHourlyLimit": 0,
-  "prConcurrentLimit": 0,
+  "extends": ["github>masutaka/renovate-config"],
   "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
   "packageRules": [
     {
       "matchManagers": ["gomod"],
       "addLabels": ["go"]
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "addLabels": ["github_actions"]
-    },
-    {
-      "matchManagers": ["mise"],
-      "addLabels": ["mise"]
     },
     {
       "groupName": "go",
