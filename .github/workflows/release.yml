@@ -74,7 +74,7 @@ jobs:
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           owner: "masutaka"
           repositories: "homebrew-tap"
-          permission-contents: write
+          permission-single-file: write
       - name: Release
         run: make release
         env:
