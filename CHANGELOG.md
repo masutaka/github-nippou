@@ -1,5 +1,17 @@
 # Changelog
 
+## [v4.4.5](https://github.com/masutaka/github-nippou/compare/v4.4.4...v4.4.5) - 2027-01-01
+
+### Fix bug :bug:
+- fix: use date-local timezone for event date filters by @OpenDeernet in https://github.com/masutaka/github-nippou/pull/426
+### Maintenance :technologist:
+- chore: Replace golint with golangci-lint as golint is archived by @masutaka in https://github.com/masutaka/github-nippou/pull/422
+- chore: Limit the homebrew-tap token to the cask file to reduce the impact of a leak by @masutaka in https://github.com/masutaka/github-nippou/pull/423
+- chore: Use the shared Renovate preset to avoid repeating the same settings in each repository by @masutaka in https://github.com/masutaka/github-nippou/pull/424
+- chore: Stagger Renovate schedules across repositories to avoid getting all PRs on the same day by @masutaka in https://github.com/masutaka/github-nippou/pull/425
+### Documentation :memo:
+- docs: Remove Go Report Card badge as the service was sunset by @masutaka in https://github.com/masutaka/github-nippou/pull/420
+
 ## [v4.4.4](https://github.com/masutaka/github-nippou/compare/v4.4.3...v4.4.4) - 2026-12-27
 
 ### Fix bug :bug:
