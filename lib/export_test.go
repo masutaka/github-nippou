@@ -8,3 +8,5 @@ var GetClientScopes = getClientScopes
 var GetDefaultSettingsURL = getDefaultSettingsURL
 var WarningWriter = &warningWriter
 var IsColorTerminal = isColorTerminal
+var GetSinceTime = getSinceTime
+var GetUntilTime = getUntilTime
