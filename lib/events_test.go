@@ -78,6 +78,59 @@ func TestEventsCollect(t *testing.T) {
 	}
 }
 
+// Date filters should use the offset on the requested date rather than the
+// offset in effect when the command runs.
+func TestEventsCollectLocalDateBoundaries(t *testing.T) {
+	loc, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	previousLocal := time.Local
+	time.Local = loc
+	t.Cleanup(func() { time.Local = previousLocal })
+
+	for _, day := range []string{"20260115", "20260715", "20260308", "20261101"} {
+		t.Run(day, func(t *testing.T) {
+			start, err := time.ParseInLocation("20060102", day, loc)
+			if err != nil {
+				t.Fatal(err)
+			}
+			next := start.AddDate(0, 0, 1)
+			// Include events just inside and outside the local day.
+			pages := []string{"[" +
+				issuesEvent(1, start.Add(-time.Minute).Format(time.RFC3339)) + "," +
+				issuesEvent(2, start.Format(time.RFC3339)) + "," +
+				issuesEvent(3, next.Add(-time.Minute).Format(time.RFC3339)) + "," +
+				issuesEvent(4, next.Format(time.RFC3339)) + "]"}
+			since, err := lib.GetSinceTime(day)
+			if err != nil {
+				t.Fatal(err)
+			}
+			until, err := lib.GetUntilTime(day)
+			if err != nil {
+				t.Fatal(err)
+			}
+			client := newEventsClient(t, pages)
+			events, err := lib.NewEvents(context.Background(), client, "masutaka", since, until, false).Collect()
+			if err != nil {
+				t.Fatal(err)
+			}
+			var got []string
+			for _, event := range events {
+				payload, err := event.ParsePayload()
+				if err != nil {
+					t.Fatal(err)
+				}
+				got = append(got, payload.(*github.IssuesEvent).Issue.GetHTMLURL())
+			}
+			want := []string{issueURL(2), issueURL(3)}
+			if !slices.Equal(got, want) {
+				t.Errorf("unexpected events for %s: got %v, want %v (range %v to %v)", day, got, want, since, until)
+			}
+		})
+	}
+}
+
 // newEventsClient returns a client for a server that serves pages as the paginated events of masutaka.
 func newEventsClient(t *testing.T, pages []string) *github.Client {
 	t.Helper()
